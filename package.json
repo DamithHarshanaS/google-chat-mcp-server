@@ -1,0 +1,38 @@
+{
+  "name": "google-chat-mcp-server",
+  "version": "1.0.0",
+  "description": "Read-only Google Chat MCP server (spaces, messages, threads, search) for Claude and other MCP clients, with built-in PII sanitization",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "google-chat-mcp-server": "dist/index.js"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "model-context-protocol", "google-chat", "claude"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "setup-auth": "tsx scripts/setup-auth.ts",
+    "lint": "tsc --noEmit",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "gaxios": "^7.1.4",
+    "google-auth-library": "^10.6.2",
+    "googleapis": "^172.0.0",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "overrides": {
+    "google-auth-library": "$google-auth-library"
+  }
+}

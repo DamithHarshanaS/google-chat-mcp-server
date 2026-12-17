@@ -1,0 +1,10 @@
+node_modules/
+dist/
+logs/
+*.log
+.DS_Store
+.env
+
+# OAuth credentials: client secret + refresh token. Never commit.
+config.json
+client_secret*.json
